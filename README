@@ -1,0 +1,99 @@
+# Gym Schedule Generator
+
+A command-line tool that generates a **weekly gym schedule** based on how often I’m training, how long my sessions are, and which muscle groups I want to prioritize.
+
+The goal is to keep workouts **structured and progressive** while avoiding running the exact same routine every week. Given the same inputs, the program always produces the same output — no randomness.
+
+---
+
+## Why I built this
+
+I realized I had been following essentially the **same gym schedule for over a year**. It worked, but it became repetitive, and most workout plans online didn’t adapt well to my schedule or training priorities.
+
+I wanted something that:
+
+- Adjusts to how many days I can train in a given week  
+- Allows me to prioritize specific muscle groups  
+- Changes week to week without being random  
+
+This is a tool I actually use myself, not just a portfolio project.
+
+---
+
+## What it does
+
+- Generates a **day-by-day weekly gym schedule**
+- Selects a training split based on number of lifting days
+- Biases workouts toward **ranked muscle priorities**
+- Chooses exercises from a **built-in exercise library**
+- Rotates accessory movements weekly to reduce repetition
+- Performs a basic check for unusually low or high weekly volume
+- Uses a **command-line interface (CLI)** for user input
+- Designed so a GUI can be added later
+
+---
+
+## How it works (high level)
+
+1. The program prompts for:
+   - Which weekdays I’m lifting (yes/no per day; Saturday is always rest)
+   - Session length
+   - Primary training goal (e.g., strength, hypertrophy)
+   - Primary and secondary muscle priorities
+
+2. Based on the number of training days, it selects a predefined split  
+   (Upper/Lower, Push/Pull/Legs, etc.).
+
+3. Each training day is assigned a focus label  
+   (for example: *Upper — Chest Emphasis*).
+
+4. Exercises are selected using rule-based logic informed by:
+   - Session length
+   - Training goal
+   - Prioritized muscle groups
+
+5. The full weekly schedule is printed to the terminal, followed by a basic training load check.
+
+---
+
+## Example Output
+
+Monday — Upper (Chest Emphasis)
+
+Bench Press — 4×6–8
+
+Incline Dumbbell Press — 3×8–10
+
+Cable Fly — 3×12–15
+
+Triceps Pushdown — 3×10–12
+
+Saturday — Rest
+
+---
+
+## Design choices
+
+- Deterministic logic (same inputs → same output)
+- Rule-based scheduling instead of random generation
+- Simple data structures (lists, dictionaries, sets)
+- Modular files to keep logic readable
+- Clear separation between input handling, scheduling, and rules
+
+---
+
+## Planned improvements
+
+- Injury and movement restriction handling
+- Improved fatigue and recovery modeling
+- Deload weeks
+- Exporting schedules (PDF / calendar)
+- Graphical user interface (GUI)
+
+---
+
+## Tech stack
+
+- Python
+- Command-line interface (CLI)
+- Modular file structure
